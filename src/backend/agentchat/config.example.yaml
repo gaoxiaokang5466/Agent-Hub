@@ -1,0 +1,120 @@
+# Copy this file to config.yaml for local development and fill in real secrets locally.
+# Do not commit config.yaml.
+
+server:
+  host: "127.0.0.1"
+  port: 7860
+  project_name: "OmniChat"
+  version: "2.4.0"
+
+mysql:
+  endpoint: "mysql+pymysql://root:YOUR_PASSWORD@localhost:3307/agentchat"
+  async_endpoint: "mysql+aiomysql://root:YOUR_PASSWORD@localhost:3307/agentchat"
+
+redis:
+  endpoint: "redis://localhost:6379"
+
+multi_models:
+  conversation_model:
+    api_key: "YOUR_API_KEY"
+    base_url: "https://api.example.com/v1"
+    model_name: "your-chat-model"
+  tool_call_model:
+    api_key: "YOUR_API_KEY"
+    base_url: "https://api.example.com/v1"
+    model_name: "your-tool-call-model"
+  reasoning_model:
+    api_key: "YOUR_API_KEY"
+    base_url: "https://api.example.com/v1"
+    model_name: "your-reasoning-model"
+  text2image:
+    api_key: "YOUR_API_KEY"
+    base_url: "https://api.example.com/v1"
+    model_name: "your-image-model"
+  qwen_vl:
+    api_key: "YOUR_API_KEY"
+    base_url: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+    model_name: "your-vl-model"
+  embedding:
+    api_key: "YOUR_API_KEY"
+    base_url: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+    model_name: "text-embedding-v4"
+  rerank:
+    api_key: "YOUR_API_KEY"
+    base_url: "https://dashscope.aliyuncs.com/api/v1/services/rerank/text-rerank/text-rerank"
+    model_name: "gte-rerank-v2"
+
+tools:
+  weather:
+    api_key: "YOUR_AMAP_KEY"
+    endpoint: "https://restapi.amap.com/v3/weather/weatherInfo?parameters"
+  tavily:
+    api_key: "YOUR_TAVILY_KEY"
+  google:
+    api_key: "YOUR_GOOGLE_KEY"
+  delivery:
+    api_key: "YOUR_DELIVERY_KEY"
+    endpoint: "https://example.com/queryexpress"
+  bocha:
+    api_key: "YOUR_BOCHA_KEY"
+    endpoint: "https://api.bochaai.com/v1/web-search"
+
+rag:
+  enable_summary: false
+  enable_elasticsearch: true
+  retrival:
+    top_k: 5
+    min_score: 0.2
+    recall_limit: 20
+    rrf_k: 60
+    vector_weight: 1.0
+    keyword_weight: 1.0
+  split:
+    chunk_size: 500
+    overlap_size: 100
+  elasticsearch:
+    hosts: "http://127.0.0.1:9200"
+  vector_db:
+    host: "127.0.0.1"
+    port: "19530"
+    mode: "milvus"
+    db_name: "default"
+    metric_type: "COSINE"
+    index_type: "AUTOINDEX"
+
+storage:
+  mode: "minio"
+  oss:
+    access_key_id: "YOUR_OSS_ACCESS_KEY_ID"
+    access_key_secret: "YOUR_OSS_ACCESS_KEY_SECRET"
+    endpoint: "oss-cn-beijing.aliyuncs.com"
+    bucket_name: "agentchat"
+    base_url: "https://example-bucket.oss-cn-beijing.aliyuncs.com"
+  minio:
+    access_key_id: "minioadmin"
+    access_key_secret: "minioadmin"
+    endpoint: "127.0.0.1:9000"
+    bucket_name: "agentchat"
+    base_url: "http://127.0.0.1:9000/agentchat"
+
+default_config:
+  mcp_logo_url: "https://example.com/icons/mcp.png"
+  tool_logo_url: "https://example.com/icons/tool.png"
+  agent_logo_url: "https://example.com/icons/bot.png"
+  mars_daily_url: "https://news.aibase.com/zh/news"
+  memory_collection_name: "memory"
+
+wechat_config:
+  token: "YOUR_WECHAT_TOKEN"
+  app_id: "YOUR_WECHAT_APP_ID"
+  secret: "YOUR_WECHAT_SECRET"
+
+langfuse:
+  trace_name: "agentchat"
+  host: "https://cloud.langfuse.com"
+  public_key: "YOUR_LANGFUSE_PUBLIC_KEY"
+  secret_key: "YOUR_LANGFUSE_SECRET_KEY"
+  user_id: "local-user"
+
+whitelist_paths:
+  - "/api/v1/login"
